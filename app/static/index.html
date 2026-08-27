@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SentinelFlow enterprise SOC monitoring and incident response dashboard">
+  <title>SentinelFlow SOC</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20260808-6">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="SentinelFlow home">
+        <span class="brand-mark"><span></span></span>
+        <span><strong>SentinelFlow</strong><small>SOC OPERATIONS</small></span>
+      </a>
+      <nav id="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><i data-icon="grid"></i><span>Overview</span></button>
+        <button class="nav-item" data-view="incidents"><i data-icon="shield"></i><span>Incidents</span><b id="incidentBadge">0</b></button>
+        <button class="nav-item" data-view="events"><i data-icon="activity"></i><span>Event stream</span></button>
+        <button class="nav-item" data-view="playbooks"><i data-icon="workflow"></i><span>Playbooks</span></button>
+        <span class="nav-label">INTELLIGENCE</span>
+        <button class="nav-item" data-view="mitre"><i data-icon="target"></i><span>MITRE ATT&amp;CK</span></button>
+        <button class="nav-item" data-view="response"><i data-icon="lock"></i><span>Response state</span></button>
+        <span class="nav-label">SYSTEM</span>
+        <button class="nav-item" data-view="connectors"><i data-icon="plug"></i><span>Connectors</span></button>
+        <button class="nav-item" data-view="audit"><i data-icon="list"></i><span>Audit history</span></button>
+      </nav>
+      <div class="system-health">
+        <span class="status-dot"></span>
+        <div><strong>All systems operational</strong><small>Detection engine active</small></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <button id="mobileMenu" class="icon-button mobile-menu" aria-label="Toggle menu">☰</button>
+          <p class="eyebrow" id="viewEyebrow">COMMAND CENTER</p>
+          <h1 id="viewTitle">Security overview</h1>
+        </div>
+        <div class="top-actions">
+          <div class="account-switcher top-account">
+            <button class="analyst-card" id="accountButton" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <div class="avatar" id="accountAvatar">AN</div>
+              <div class="account-copy"><strong id="accountName">Alex Nguyen</strong><small id="accountTitle">SOC L2 Analyst</small></div>
+              <span class="account-action">Switch <span class="chevron">⌄</span></span>
+            </button>
+            <div class="account-menu" id="accountMenu" role="listbox" hidden></div>
+          </div>
+          <div class="live-indicator"><span></span> LIVE</div>
+          <span class="clock" id="clock">--:--:--</span>
+          <button class="button subtle" id="resetDemo">Reset demo</button>
+          <button class="icon-button notification" id="notificationButton" aria-label="Notifications" aria-haspopup="true" aria-expanded="false"><i data-icon="bell"></i><b id="notificationBadge"></b></button>
+          <aside class="notification-panel" id="notificationPanel" hidden>
+            <div class="notification-head"><div><strong>SOC notifications</strong><small id="notificationSummary">Loading activity…</small></div><button class="link-button" id="markNotificationsRead">Mark read</button></div>
+            <div class="notification-list" id="notificationList"></div>
+          </aside>
+        </div>
+      </header>
+
+      <section id="content" class="content" aria-live="polite">
+        <div class="loading"><span></span><p>Loading security telemetry…</p></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="incident-drawer" id="incidentDrawer" aria-label="Incident details" aria-hidden="true">
+    <div id="drawerContent"></div>
+  </aside>
+  <div id="toastStack" class="toast-stack" aria-live="assertive"></div>
+
+  <script src="/static/app.js?v=20260808-5" defer></script>
+</body>
+</html>

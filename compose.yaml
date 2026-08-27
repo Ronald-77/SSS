@@ -1,0 +1,14 @@
+services:
+  sentinelflow:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SOC_AUTO_SEED: "true"
+      ABUSEIPDB_API_KEY: "${ABUSEIPDB_API_KEY:-}"
+    volumes:
+      - sentinelflow-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  sentinelflow-data:
